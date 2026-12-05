@@ -8,7 +8,7 @@ Each mode lives in its own subfolder under `modes/` and can be installed on its 
 
 | Mode | For | Status |
 | --- | --- | --- |
-| [`shnitzel-mode`](../modes/shnitzel-mode/) | Platform engineering and DevOps. Runtime-neutral routing, model roles instead of vendor names, 17 platform domain cards, a read-only watch harness, a feature lifecycle from PRD to retro, and scoped knowledge that cannot leak between projects. | v1.10.0, MIT |
+| [`shnitzel-mode`](../modes/shnitzel-mode/) | Platform engineering and DevOps. Runtime-neutral routing, model roles instead of vendor names, 17 platform domain cards, a read-only watch harness, a feature lifecycle from PRD to retro, and scoped knowledge that cannot leak between projects. | MIT, current version in its [changelog](../modes/shnitzel-mode/CHANGELOG.md) |
 
 Adding one is a folder and a pull request. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -17,7 +17,7 @@ Adding one is a folder and a pull request. See [CONTRIBUTING.md](../CONTRIBUTING
 Everything is plain markdown and shell. There is no build step and no runtime to install.
 
 ```bash
-git clone <this repo> && cd my-stack
+git clone https://github.com/amitrintzler/my-stack && cd my-stack
 brew install gh jq && gh auth login      # or your platform's equivalent
 modes/shnitzel-mode/install.sh           # dry run, prints every planned change
 modes/shnitzel-mode/install.sh --apply    # do it
@@ -25,10 +25,10 @@ modes/shnitzel-mode/install.sh --apply    # do it
 
 The installer detects which runtimes you have (Claude Code, Codex, Gemini CLI, a local model with an `AGENTS.md`) and wires the mode into each one it finds. Cursor is explicit: `install.sh --apply cursor` links the mode as a local Cursor plugin, next to Cursor's own pstack plugin. It is idempotent, it backs up any file before appending to it, and `--uninstall --apply` removes what it added.
 
-For Claude Code you can also register the whole repository as a plugin marketplace, which makes every mode installable by name and gives you slash commands:
+For Claude Code you can also register the whole repository as a plugin marketplace, which makes every mode installable by name and gives you slash commands, with no clone needed:
 
 ```
-/plugin marketplace add /path/to/my-stack
+/plugin marketplace add amitrintzler/my-stack
 /plugin install shnitzel-mode@my-stack
 ```
 
@@ -58,7 +58,7 @@ Three reasons, learned by building the first one.
 
 **Different people need different constraints.** A mode encodes approval boundaries and platform knowledge, and both are organisation-specific. A single framework that tried to satisfy everyone would be a framework with no opinions.
 
-**Modes compose with upstream rather than replacing it.** `shnitzel-mode` sits on top of [pstack](https://github.com/michael-denyer/pstack-claude) and builds a pinned derived engine from the released cross-runtime port plus current original changes. Updates validate before activation; exact sources and adaptations are recorded in the mode lock.
+**Modes compose with upstream rather than replacing it.** `shnitzel-mode` sits on top of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, through its cross-runtime port [pstack-claude](https://github.com/michael-denyer/pstack-claude), and builds a pinned derived engine from the released cross-runtime port plus current original changes. Updates validate before activation; exact sources and adaptations are recorded in the mode lock.
 
 **Deleting is cheap.** If a mode stops earning its place, remove the folder. Nothing else in the repository depends on it.
 

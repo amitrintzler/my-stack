@@ -1,6 +1,6 @@
 # 🤖 AI / LLM Tooling
 
-> Code generation, autonomous agents, PR review, observability, and orchestration.
+> Code generation, autonomous agents, PR review, observability, orchestration, and the agent workflow I run on top of them.
 
 ---
 
@@ -263,3 +263,54 @@ The skill reframes vague asks into verifiable loops. Instead of:
 | Hand-rolled `CLAUDE.md` | What I use today — Karpathy Skills is a structured baseline on top of it, not a replacement |
 | Anthropic "Claude best practices" docs | More general; Karpathy Skills is tighter and enforcement-oriented |
 | Cursor Rules / `.cursorrules` | IDE-specific; Karpathy Skills is tool-agnostic Markdown |
+
+---
+
+## Agent workflow
+
+---
+
+### pstack (poteto-mode)
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready |
+| **Licence** | MIT |
+| **Website** | [cursor/plugins: pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan; cross-runtime port [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) |
+| **Projects** | [Shnitzel mode](../modes/shnitzel-mode/) |
+
+**Why:** A complete engineering workflow for coding agents, entered through `poteto-mode`: product and design documents, review panels with named roles, verification before handoff. It is the most disciplined agent workflow I have used, and it names model roles rather than vendors, so it survives runtime and model changes.
+
+**My Pattern:**
+- Run it through [Shnitzel mode](#shnitzel-mode), which keeps the full workflow for work that needs it and skips it for work that does not.
+- Pin the engine to an exact port release and update it deliberately, never on whatever is newest that morning.
+- Set reachable models per runtime once (`setup-pstack`), so its roles stop using upstream's defaults.
+
+**Gotchas:**
+- The name is poteto, Lauren Tan's handle. "Potato mode" does not exist and searching for it wastes an afternoon.
+- Used directly, every request enters the full router. A one-line fix does not need a PRD, and it costs tokens as if it did.
+
+---
+
+### Shnitzel mode
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready |
+| **Licence** | MIT |
+| **Website** | [modes/shnitzel-mode](../modes/shnitzel-mode/) (my own) |
+| **Projects** | [Game of Options](../projects/game-of-options.md) |
+
+**Why:** My overlay on pstack. It matches effort to risk (direct, focused, standard, deep), loads two entry skills by default instead of the whole catalogue, and records tokens and estimated cost per feature and per effort tier, so I can see where agent time goes.
+
+**My Pattern:**
+- Install from this repository's marketplace: `claude plugin install shnitzel-mode@my-stack`, then `setup-shnitzel-mode`.
+- Same admission rules in Claude Code, Codex, Gemini CLI, Cursor, Cowork and local models.
+- Read-only collectors gather state as JSON before a model judges it; scheduled runs never post.
+
+**Gotchas:**
+- Token cost is measured only in Claude Code; the other runtimes do not hand usage to a hook.
+- Hard budgets stop before execution when the runtime cannot enforce them. It does not pretend to cap what it cannot see.
+
