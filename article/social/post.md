@@ -50,7 +50,7 @@ Full write-up with the diagrams, link in the first comment.
 Full article, including the three defects in detail and the design decisions behind the tool:
 https://claude.ai/code/artifact/51a300ca-5124-4ea3-a223-6da324c81648
 
-Built as an overlay on pstack (poteto mode) by Lauren Tan, MIT. Nothing copied from it, referenced by name only.
+Built as an overlay on pstack (poteto mode) by Lauren Tan, MIT, through michael-denyer's cross-runtime port pstack-claude. Shnitzel builds a pinned local engine from their released sources and keeps their licences and notices.
 
 ---
 
