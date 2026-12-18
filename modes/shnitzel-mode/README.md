@@ -1,5 +1,7 @@
 # Shnitzel mode
 
+> **Moved.** Shnitzel now lives in its own repository, [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode), from 1.19.0 on, with this folder's history. This copy stays at 1.18.0 for existing checkouts and will be removed later; new installs and updates come from the new repository.
+
 An effort-aware overlay around a current, pinned pstack engine. Ordinary questions get direct answers. Engineering requests get brief approach choices, then the smallest selected workflow that meets the acceptance criteria. Focused edits do not trigger PRDs, HLDs, review panels or the full pstack router.
 
 Version 1.18.0, engine pinned to pstack-claude v0.9.185 on original pstack 0.15.51, which includes `/no-prose`. On a Mac, follow the **[Mac guide](docs/mac-setup.md)** to install, turn on tracing and check the benefit. For Claude Code cloud sessions, one setup script per cloud environment installs it before the session starts: **[cloud sessions](docs/cloud-sessions.md)**. **[Architecture](docs/architecture.md)** explains how it layers on pstack and poteto-mode, effort routing, what loads when, the engine lock, install and the hook, in a few minutes.

@@ -583,7 +583,8 @@ class ManifestTests(unittest.TestCase):
         versions = {str(path): json.loads(path.read_text())['version']
                     for path in [plugin / '.claude-plugin/plugin.json', plugin / '.codex-plugin/plugin.json',
                                  plugin / '.cursor-plugin/plugin.json']}
-        for catalog in [ROOT, ROOT.parents[1]]:
+        # my-stack's root Claude Code marketplace now points at the new repository, so only this folder's own catalogs are checked.
+        for catalog in [ROOT]:
             for path in [catalog / '.claude-plugin/marketplace.json', catalog / '.agents/plugins/marketplace.json']:
                 if path.exists():
                     entry = next(p for p in json.loads(path.read_text())['plugins'] if p['name'] == 'shnitzel-mode')
