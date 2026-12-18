@@ -278,7 +278,7 @@ The skill reframes vague asks into verifiable loops. Instead of:
 | **Status** | Production-ready |
 | **Licence** | MIT |
 | **Website** | [cursor/plugins: pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan; cross-runtime port [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) |
-| **Projects** | [Shnitzel mode](../modes/shnitzel-mode/) |
+| **Projects** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
 **Why:** A complete engineering workflow for coding agents, entered through `poteto-mode`: product and design documents, review panels with named roles, verification before handoff. It is the most disciplined agent workflow I have used, and it names model roles rather than vendors, so it survives runtime and model changes.
 
@@ -300,13 +300,13 @@ The skill reframes vague asks into verifiable loops. Instead of:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Licence** | MIT |
-| **Website** | [modes/shnitzel-mode](../modes/shnitzel-mode/) (my own) |
+| **Website** | [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode) (my own) |
 | **Projects** | [Game of Options](../projects/game-of-options.md) |
 
 **Why:** My overlay on pstack. It matches effort to risk (direct, focused, standard, deep), loads two entry skills by default instead of the whole catalogue, and records tokens and estimated cost per feature and per effort tier, so I can see where agent time goes.
 
 **My Pattern:**
-- Install from this repository's marketplace: `claude plugin install shnitzel-mode@my-stack`, then `setup-shnitzel-mode`.
+- Install from its own repository: `claude plugin marketplace add amitrintzler/shnitzel-mode`, then `claude plugin install shnitzel-mode@shnitzel-mode` and `setup-shnitzel-mode`.
 - Same admission rules in Claude Code, Codex, Gemini CLI, Cursor, Cowork and local models.
 - Read-only collectors gather state as JSON before a model judges it; scheduled runs never post.
 

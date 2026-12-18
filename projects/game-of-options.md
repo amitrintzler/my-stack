@@ -12,7 +12,7 @@
 | **Type** | Consumer web product, multilingual (seven languages) |
 | **Team** | One person, plus coding agents |
 | **VCS** | GitHub, trunk-based, every change through a pull request |
-| **Agent workflow** | [Shnitzel mode](../modes/shnitzel-mode/) on [pstack](../domains/ai-llm.md#pstack-poteto-mode) |
+| **Agent workflow** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) on [pstack](../domains/ai-llm.md#pstack-poteto-mode) |
 | **Status** | Live |
 
 ---

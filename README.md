@@ -12,7 +12,7 @@ I'm Amit Rintzler, a platform engineering manager. My day job is a multi-tenant 
 
 ## Shnitzel mode
 
-[Shnitzel](modes/shnitzel-mode/) is an effort-aware overlay on **pstack** and its entry command **poteto-mode**, written by [Lauren Tan](https://github.com/poteto). pstack gives an agent a full engineering workflow: PRDs, designs, review panels, verification. Shnitzel decides how much of that a request actually needs.
+[Shnitzel](https://github.com/amitrintzler/shnitzel-mode) is an effort-aware overlay on **pstack** and its entry command **poteto-mode**, written by [Lauren Tan](https://github.com/poteto). pstack gives an agent a full engineering workflow: PRDs, designs, review panels, verification. Shnitzel decides how much of that a request actually needs.
 
 | You ask for | Shnitzel does |
 | --- | --- |
@@ -27,23 +27,27 @@ It is built to be **careful with tokens**. Only two entry skills load by default
 
 ### Install
 
+Shnitzel now lives in its own repository, [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode), with its releases. In Claude Code:
+
 ```bash
-claude plugin marketplace add amitrintzler/my-stack
-claude plugin install shnitzel-mode@my-stack
+claude plugin marketplace add amitrintzler/shnitzel-mode
+claude plugin install shnitzel-mode@shnitzel-mode
 ```
 
-Then run `setup-shnitzel-mode` in your runtime. Codex, Gemini CLI, Cursor, Cowork and local models are covered in the [mode README](modes/shnitzel-mode/README.md) and the [runtime adapters](modes/shnitzel-mode/docs/runtimes.md). On a Mac, the [Mac guide](modes/shnitzel-mode/docs/mac-setup.md) takes you from install to your first cost report.
+The `shnitzel-mode@my-stack` entry in this repository's marketplace installs from the same place. `modes/shnitzel-mode` here is the 1.18.0 copy and is no longer updated.
+
+Then run `setup-shnitzel-mode` in your runtime. Codex, Gemini CLI, Cursor, Cowork and local models are covered in the [mode README](https://github.com/amitrintzler/shnitzel-mode#readme) and the [runtime adapters](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/runtimes.md). On a Mac, the [Mac guide](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/mac-setup.md) takes you from install to your first cost report.
 
 ### Read more
 
-- [Architecture](modes/shnitzel-mode/docs/architecture.md): how it layers on pstack, what loads when, the engine lock.
-- [What is verified, and what is not](modes/shnitzel-mode/docs/acceptance.md): contract tests do not prove that a model follows a skill, so behavioural runs and token comparisons are recorded separately, failures included.
+- [Architecture](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/architecture.md): how it layers on pstack, what loads when, the engine lock.
+- [What is verified, and what is not](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/acceptance.md): contract tests do not prove that a model follows a skill, so behavioural runs and token comparisons are recorded separately, failures included.
 - [Animated workflow](docs/shnitzel/shnitzel-animation.html) and [actor step-through](docs/shnitzel/shnitzel-actors.html): both simulate routing; neither monitors live agents.
-- [Changelog](modes/shnitzel-mode/CHANGELOG.md) for the current version and the pinned engine.
+- [Changelog](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/CHANGELOG.md) for the current version and the pinned engine.
 
 ### Credit
 
-pstack and poteto-mode are by Lauren Tan, published in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) under MIT. The cross-runtime port is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), also MIT. Shnitzel builds a pinned local engine from their exact released sources, adapts it, and keeps their licences and notices. It is an overlay, not a fork: upstream updates arrive with one command and are validated before they replace anything. Details are in [NOTICE](modes/shnitzel-mode/NOTICE.md).
+pstack and poteto-mode are by Lauren Tan, published in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) under MIT. The cross-runtime port is [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), also MIT. Shnitzel builds a pinned local engine from their exact released sources, adapts it, and keeps their licences and notices. It is an overlay, not a fork: upstream updates arrive with one command and are validated before they replace anything. Details are in [NOTICE](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/NOTICE.md).
 
 ---
 
@@ -103,7 +107,7 @@ Reference architectures: [GCP SaaS platform](projects/gcp-saas-platform.md) · [
 ## Repository map
 
 ```
-modes/shnitzel-mode/   the agent mode: skills, collectors, installer, tests, docs
+modes/shnitzel-mode/   the 1.18.0 copy of the agent mode (current: amitrintzler/shnitzel-mode)
 docs/agent-modes.md    what a mode is and how to add one
 article/               the write-up, with figures and social cards
 domains/  radar/       the tech radar: one entry per tool, with the reasons
@@ -117,4 +121,4 @@ Contributions are welcome, especially new domain cards and fixes to runtime adap
 
 Talks, questions and conversations about platform engineering and agent workflows are welcome. Open an [issue](https://github.com/amitrintzler/my-stack/issues), or find me on [LinkedIn](https://www.linkedin.com/in/amit-rintzler-94444535/).
 
-MIT. See [LICENSE](LICENSE). Shnitzel's upstream attribution is in [NOTICE](modes/shnitzel-mode/NOTICE.md).
+MIT. See [LICENSE](LICENSE). Shnitzel's upstream attribution is in [NOTICE](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/NOTICE.md).

@@ -8,7 +8,7 @@ Each mode lives in its own subfolder under `modes/` and can be installed on its 
 
 | Mode | For | Status |
 | --- | --- | --- |
-| [`shnitzel-mode`](../modes/shnitzel-mode/) | Platform engineering and DevOps. Runtime-neutral routing, model roles instead of vendor names, 17 platform domain cards, a read-only watch harness, a feature lifecycle from PRD to retro, and scoped knowledge that cannot leak between projects. | MIT, current version in its [changelog](../modes/shnitzel-mode/CHANGELOG.md) |
+| [`shnitzel-mode`](https://github.com/amitrintzler/shnitzel-mode) | Platform engineering and DevOps. Runtime-neutral routing, model roles instead of vendor names, 17 platform domain cards, a read-only watch harness, a feature lifecycle from PRD to retro, and scoped knowledge that cannot leak between projects. | Moved to its own repository from v1.19.0; this repo keeps v1.18.0. MIT |
 
 Adding one is a folder and a pull request. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -31,6 +31,8 @@ For Claude Code you can also register the whole repository as a plugin marketpla
 /plugin marketplace add amitrintzler/my-stack
 /plugin install shnitzel-mode@my-stack
 ```
+
+This marketplace's `shnitzel-mode` entry now fetches the plugin from [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode), so Claude Code installs and updates come from there. To install from the new repository directly, use `claude plugin marketplace add amitrintzler/shnitzel-mode` and `claude plugin install shnitzel-mode@shnitzel-mode`. The Codex and Cursor marketplace files here still list the 1.18.0 copy in `modes/shnitzel-mode`; add the new repository as a marketplace in those runtimes for 1.19.0 and later.
 
 ## What a mode is made of
 
