@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** No node management overhead. Workload Identity built-in. GKE-managed security baseline. Right-sized billing per pod. Default choice for all stateless workloads.
 
@@ -50,7 +50,7 @@ metadata:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [cloud.google.com/run](https://cloud.google.com/run) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** True scale-to-zero, sub-minute cold start, no cluster to manage. Best for stateless services, event-driven workloads, and internal APIs. Billing only for actual request time.
 
@@ -92,7 +92,7 @@ spec:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [opentofu.org](https://opentofu.org) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** OSS drop-in replacement for Terraform (post-BSL license change). 1:1 compatible. Backed by Linux Foundation. Avoids HashiCorp license risk for commercial products.
 
@@ -114,28 +114,6 @@ spec:
 
 ---
 
-### Terragrunt
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [terragrunt.gruntwork.io](https://terragrunt.gruntwork.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
-
-**Why Evaluating:** DRY wrapper for OpenTofu. Eliminates repeated backend config and provider blocks across environments. Essential for multi-env setups (dev/staging/prod).
-
-**Key Concepts:**
-- `terragrunt.hcl` per module = environment-specific config
-- Root `terragrunt.hcl` = shared backend + provider config
-- `run-all` command = apply across all modules in dependency order
-
-**Gotchas (so far):**
-- Adds another abstraction layer — ensure team understands what Terragrunt generates
-- Dependency graph can get complex — document it in your projects/ folder
-
----
-
 ### Secret Manager
 
 | Field | Value |
@@ -143,7 +121,7 @@ spec:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [cloud.google.com/secret-manager](https://cloud.google.com/secret-manager) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** GCP-native secrets store. Integrated with Workload Identity — no credential files. Automatic versioning, rotation support, and audit logging.
 
@@ -161,33 +139,3 @@ volumes:
 **Gotchas:**
 - Env var injection (`envFrom`) defeats audit logging — avoid it
 - Secret rotation requires app restart unless using the CSI driver with `autorotation` enabled
-
----
-
-### Atlas
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [atlasgo.io](https://atlasgo.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
-
-**Why Evaluating:** Schema-as-code for database migrations. Declarative (define desired state, Atlas generates migration). Supports PostgreSQL, MySQL, and more. CI integration for migration linting.
-
-**Key Concepts:**
-- `atlas schema inspect` → capture current state
-- `atlas migrate diff` → generate migration from schema delta
-- `atlas migrate lint` → catch destructive changes in CI
-- Pair with **expand-contract pattern** for zero-downtime migrations
-
-**My Pattern (expand-contract):**
-```
-Phase 1 (Expand):  Add new column as nullable → deploy app v2 (writes both)
-Phase 2 (Migrate): Backfill data → make column NOT NULL
-Phase 3 (Contract): Remove old column → deploy app v3
-```
-
-**Gotchas (so far):**
-- Schema drift detection requires Atlas Cloud or local state file — plan this in your CI
-- Terraform provider available (`ariga/atlas`) — integrates migration into IaC pipeline

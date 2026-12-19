@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [claude.ai/code](https://claude.ai/code) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [Game of Options](../projects/game-of-options.md), [PlugScout](../projects/plugscout.md), [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
 **Why:** Best agentic coding tool available. Multi-file edits, MCP-aware, understands large codebases via context window. Highest ROI on complex tasks: spec-to-code, refactors, architecture scaffolding.
 
@@ -23,6 +23,10 @@
 - Feed OpenAPI / proto specs as input → generate service skeletons
 - Use with `CLAUDE.md` in repo root to inject project conventions
 - Combine with MCP servers for GitHub, GCP, and internal tools
+- Sessions everywhere: cloud sessions, local sessions on my Mac, and Remote Control between them, all through [Shnitzel mode](#shnitzel-mode)
+- Long-lived sessions in tmux on a remote VM over VS Code Remote-SSH, so work survives a closed laptop
+- Scheduled, non-interactive runs of the Claude Code CLI from macOS launchd, such as a daily brief written before I wake up
+- Fan-out subagents with a critic loop for visual work: workers build in parallel, a reviewer agent checks screenshots and sends work back
 
 **CLAUDE.md template (repo root):**
 ```markdown
@@ -31,8 +35,8 @@
 ## Stack
 - Language: Go / TypeScript
 - Platform: GCP (GKE Autopilot + Cloud Run)
-- IaC: OpenTofu + Terragrunt
-- DB migrations: Atlas (expand-contract pattern)
+- IaC: OpenTofu
+- DB migrations: expand-contract pattern
 
 ## Conventions
 - All PRs require unit + integration tests
@@ -44,126 +48,42 @@
 **Gotchas:**
 - Context window has limits on very large monorepos — structure your CLAUDE.md to guide scope
 - Don't use for security-sensitive code without human review gate
-- Pair with CodeRabbit: Claude Code writes → CodeRabbit reviews
 
 ---
 
-### GitHub Copilot
+### Codex CLI
 
 | Field | Value |
 |-------|-------|
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
-| **Website** | [github.com/features/copilot](https://github.com/features/copilot) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Website** | [github.com/openai/codex](https://github.com/openai/codex) |
+| **Projects** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
-**Why:** Best inline autocomplete. Complements Claude Code — Copilot for keystroke-level suggestions, Claude Code for task-level agentic work. Copilot Autofix for security fixes in PRs.
-
-**Key Concepts:**
-- Copilot Chat (IDE) = interactive, context-aware Q&A
-- Copilot Autofix = auto-generates fix PRs for CodeQL/Dependabot findings
-- Copilot for CLI = shell command generation
-
-**Gotchas:**
-- Disable for files containing secrets or proprietary algorithms (`.copilotignore`)
-- Inline suggestions can over-fit to bad patterns in your codebase — review critically
-
----
-
-### CodeRabbit
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟢 Adopt |
-| **Status** | Production-ready |
-| **Website** | [coderabbit.ai](https://coderabbit.ai) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
-
-**Why:** Best AI PR reviewer available. Does semantic diffs, not just line-by-line comments. Understands PR intent. Surfaces architectural issues, not just nits. Integrates with GitHub natively.
+**Why:** A second agent runtime next to Claude Code. Shnitzel installs into it as a plugin with the same admission rules, which is how I keep my workflow from depending on one vendor. It is also the fallback for any automated path where Claude stays interactive only.
 
 **My Pattern:**
-```yaml
-# .coderabbit.yaml
-reviews:
-  auto_review:
-    enabled: true
-    drafts: false
-  path_filters:
-    - "!**/*.md"
-    - "!**/vendor/**"
-  profile: "chill"  # assertive | chill
-```
+- Long-lived sessions in tmux on a remote VM, reached over VS Code Remote-SSH, side by side with Claude Code.
+- `codex plugin marketplace add amitrintzler/shnitzel-mode` for the skills; `./install.sh --apply codex` from a checkout adds the admission block to `AGENTS.md` and the locked engine.
 
 **Gotchas:**
-- `assertive` profile generates noise on large PRs — tune per repo
-- Teach it your conventions via the `.coderabbit.yaml` `instructions` field
-- Not a replacement for human review on security-critical paths
+- Codex does not hand token usage to a hook, so Shnitzel's per-feature cost ledger covers Claude Code only.
 
 ---
 
-### LangGraph
+### Cursor
 
 | Field | Value |
 |-------|-------|
 | **Radar** | 🟡 Trial |
 | **Status** | Exploring |
-| **Website** | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Website** | [cursor.com](https://cursor.com) |
+| **Projects** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
-**Why Evaluating:** Best framework for stateful multi-agent orchestration. Graph-based state machine model gives fine control over agent loops. Better than LangChain for production — less magic, more explicit.
-
-**Key Concepts:**
-- `StateGraph` = the orchestration graph
-- `nodes` = individual agents or tool calls
-- `edges` = conditional routing between nodes
-- `checkpointer` = persistence layer for long-running workflows
-- Human-in-the-loop via `interrupt_before` / `interrupt_after`
-
-**Gotchas (so far):**
-- Steeper learning curve than LangChain — invest in understanding the state model first
-- Checkpointer setup (Postgres/Redis) needed for production — don't skip this
-- Debug with LangSmith — blind debugging of agent graphs is painful
-
----
-
-### LangSmith
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [smith.langchain.com](https://smith.langchain.com) |
-
-**Why Evaluating:** Tracing, evals, and prompt regression testing for LLM apps. Essential for catching prompt drift in production. Pairs naturally with LangGraph.
-
-**Key Concepts:**
-- Traces every LLM call with full input/output
-- Datasets + evaluators for automated regression testing
-- Prompt hub for versioned prompt management
+**Why:** pstack itself is published as a Cursor plugin, so Cursor is its native home. Shnitzel links in next to it as a local Cursor plugin with an always-applied admission rule.
 
 **Gotchas:**
-- Data leaves your infra — check compliance requirements before using in prod
-- Braintrust is a strong alternative if data residency is a concern
-
----
-
-### Braintrust
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [braintrust.dev](https://braintrust.dev) |
-
-**Why Evaluating:** LLM observability alternative to LangSmith. Better data residency story (self-hostable). Strong eval framework. Evaluating alongside LangSmith.
-
-**Alternatives Considered:**
-
-| Tool | Notes |
-|------|-------|
-| LangSmith | Strong, but SaaS-only data |
-| Helicone | Simpler, good for cost tracking |
-| Arize Phoenix | OSS, heavier infra footprint |
+- The Shnitzel integration is built and validated, but a live Cursor session has not been tested yet.
 
 ---
 
@@ -175,9 +95,9 @@ reviews:
 | **Status** | Exploring |
 | **Licence** | MIT |
 | **Website** | [github.com/forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
-**Why Evaluating:** Small, opinionated `CLAUDE.md` that codifies Andrej Karpathy's observations about common LLM coding failure modes into four rules — **Think Before Coding**, **Simplicity First**, **Surgical Changes**, **Goal-Driven Execution**. Installable as a Claude Code plugin or dropped straight into a repo. Low-cost way to reduce over-engineering and unrequested refactors in agentic edits. Pairs cleanly with our existing [Claude Code](#claude-code) + [CodeRabbit](#coderabbit) loop.
+**Why Evaluating:** Small, opinionated `CLAUDE.md` that codifies Andrej Karpathy's observations about common LLM coding failure modes into four rules — **Think Before Coding**, **Simplicity First**, **Surgical Changes**, **Goal-Driven Execution**. Installable as a Claude Code plugin or dropped straight into a repo. Low-cost way to reduce over-engineering and unrequested refactors in agentic edits. Pairs cleanly with [Claude Code](#claude-code).
 
 **The Four Rules (at a glance):**
 
@@ -240,8 +160,8 @@ The skill reframes vague asks into verifiable loops. Instead of:
 ## Stack
 - Language: Go / TypeScript
 - Platform: GCP (GKE Autopilot + Cloud Run)
-- IaC: OpenTofu + Terragrunt
-- DB migrations: Atlas (expand-contract pattern)
+- IaC: OpenTofu
+- DB migrations: expand-contract pattern
 
 ## Conventions
 - All PRs require unit + integration tests
@@ -313,4 +233,28 @@ The skill reframes vague asks into verifiable loops. Instead of:
 **Gotchas:**
 - Token cost is measured only in Claude Code; the other runtimes do not hand usage to a hook.
 - Hard budgets stop before execution when the runtime cannot enforce them. It does not pretend to cap what it cannot see.
+
+---
+
+### orchkit
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready (v1.0.0, private) |
+| **Licence** | Private |
+
+**Why:** My local orchestration harness for Claude Code, built before Shnitzel: 16 agent personas, slash-command skills, and hooks, including a SubagentStop gate that checks a subagent's result before the parent accepts it.
+
+**My Pattern:**
+- Interactive connection graphs mark which practices are established and which are still unproven, so a new pattern does not get the same trust as an old one.
+
+---
+
+## Evaluated, not adopted
+
+| What | Compared | Where I landed |
+|------|----------|----------------|
+| Agent frameworks | CrewAI, OpenHands, n8n, Dify, Flowise, Langflow, Claude Code worktrees | Start with Claude Code's own primitives (subagents, hooks, skills, worktrees) before adding a framework |
+| Local agent runtime | Hermes (Nous Research) in a hardened Docker container | Explored locally in a hardened Docker setup |
 

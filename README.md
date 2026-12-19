@@ -2,7 +2,7 @@
 
 **How I run platform engineering with coding agents: the agent mode I use every day, the tools I trust, and the ones I dropped.**
 
-I'm Amit Rintzler, a platform engineering manager. My day job is a multi-tenant SaaS platform on GCP (Kubernetes, Kafka, Databricks, GitHub Actions, trunk-based development), with a global team of 10 engineers. After hours I build with agents: open-source tools and a production site I run on my own. This repository is where the methods from both end up, in a form you can install or copy.
+I'm Amit Rintzler, a platform engineering manager. My day job is multi-tenant SaaS platforms across clouds, mostly AWS and GCP this year, alongside Azure, OpenStack, OpenShift and Oracle Cloud (Kubernetes, Kafka, Databricks, GitHub Actions, trunk-based development), with a global team of 10 engineers. After hours I build with agents: open-source tools and a production site I run on my own. This repository is where the methods from both end up, in a form you can install or copy.
 
 [![check](https://github.com/amitrintzler/my-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/amitrintzler/my-stack/actions/workflows/ci.yml)
 ![MIT](https://img.shields.io/badge/licence-MIT-blue)
@@ -71,7 +71,7 @@ The long version, with the three defects a review found before a user did, is [t
 
 | Project | What it is |
 | --- | --- |
-| [PlugScout](https://github.com/amitrintzler/plugscout) | An open-source CLI that finds Claude plugins, Skills, Copilot extensions and MCP servers in one place, risk-scores them with OSV.dev, and installs nothing until you review it. `npx @shnitzel/plugscout` |
+| [PlugScout](https://github.com/amitrintzler/plugscout) | An open-source CLI that finds Claude plugins, Skills, Copilot extensions and MCP servers in one place, risk-scores them with OSV.dev, and installs nothing until you review it. `npx @shnitzel/plugscout` · [How it keeps itself safe](projects/plugscout.md) |
 | [Game of Options](https://gameofoptions.com) | An options-trading education game, multilingual, that I build and run on my own with coding agents: product, infrastructure, CI/CD and a daily AI content pipeline. [How it is run](projects/game-of-options.md). |
 
 ---
@@ -82,23 +82,24 @@ The tools I have used in production, the ones I am evaluating, and the ones I pu
 
 | Domain | 🟢 Adopt | 🟡 Trial | 🔴 Hold |
 |--------|----------|---------|--------|
-| **Agent workflow** | pstack (poteto-mode), Shnitzel mode | Karpathy Skills | |
-| **AI / LLM** | Claude Code, GitHub Copilot, CodeRabbit | LangGraph, LangSmith, Braintrust | |
-| **CI/CD** | GitHub Actions, Google Cloud Deploy | Flux v2, Cloud Build | Jenkins |
-| **GCP Infra** | GKE Autopilot, Cloud Run, OpenTofu, Secret Manager | Terragrunt, Atlas | Terraform, SA key files, VPC Connector |
-| **Code Quality & Security** | Semgrep, Trivy, Checkov, Gitleaks | Binary Authorization, Renovate | SonarQube |
+| **Agent workflow** | pstack (poteto-mode), Shnitzel mode, orchkit | Karpathy Skills | |
+| **AI / LLM** | Claude Code, Codex CLI | Cursor | |
+| **CI/CD** | GitHub Actions, Google Cloud Deploy | | Jenkins |
+| **GCP Infra** | GKE Autopilot, Cloud Run, OpenTofu, Secret Manager | | Terraform, SA key files, VPC Connector |
+| **Code Quality & Security** | Semgrep, Trivy, Checkov, Gitleaks, CodeQL, Dependency Review, Syft SBOM | | SonarQube |
+| **Product platform** | Netlify, Netlify DB, MCP server with OAuth, Cloudflare (DNS, R2), Auth0, Jira, NotebookLM, Veo and Google Flow | | |
 | **Video / Media** | FFmpeg, PyAV, MoviePy, Manim CE, Motion Canvas, Three.js, fluent-ffmpeg, D3.js, Anime.js, PixiJS, Video.js | Plyr, Shaka, MediaPipe, Revideo, HyperFrames, Skia-Python, GStreamer, Vispy, Movis, Matplotlib Animation, Lottie, p5.js, Rive, Editly | Remotion, LibOpenShot, ProjectM, Pytoon |
 
 | Domain | File | Tools |
 |--------|------|-------|
-| AI / LLM and agent workflow | [domains/ai-llm.md](domains/ai-llm.md) | 9 |
-| CI/CD & DevOps | [domains/cicd-devops.md](domains/cicd-devops.md) | 4 |
-| GCP Infrastructure | [domains/gcp-infra.md](domains/gcp-infra.md) | 6 |
-| Code Quality & Security | [domains/code-quality-security.md](domains/code-quality-security.md) | 6 |
+| AI / LLM and agent workflow | [domains/ai-llm.md](domains/ai-llm.md) | 7 |
+| CI/CD & DevOps | [domains/cicd-devops.md](domains/cicd-devops.md) | 2 |
+| GCP Infrastructure | [domains/gcp-infra.md](domains/gcp-infra.md) | 4 |
+| Code Quality & Security | [domains/code-quality-security.md](domains/code-quality-security.md) | 7 |
+| Running a product on my own | [domains/product-platform.md](domains/product-platform.md) | 8 |
 | Video & Media | [domains/video-media.md](domains/video-media.md) | 29 |
-| Frontend & UI _(scaffolding)_ | [frontend-ui.md](frontend-ui.md) | 7 |
 
-Reference architectures: [GCP SaaS platform](projects/gcp-saas-platform.md) · [Programmatic video tools](projects/programmatic-video-tools.md) · [Game of Options](projects/game-of-options.md)
+Reference architectures: [Multi-cloud SaaS platform](projects/gcp-saas-platform.md) · [Game of Options](projects/game-of-options.md) · [PlugScout](projects/plugscout.md) · [Personal agent gateway](projects/personal-agent-gateway.md) · [Programmatic video tools](projects/programmatic-video-tools.md)
 
 🟢 **Adopt**: proven in my context, my default. 🟡 **Trial**: promising, being evaluated. 🔴 **Hold**: avoid for new work, for the reason given. To add a tool, use [TEMPLATE.md](TEMPLATE.md).
 

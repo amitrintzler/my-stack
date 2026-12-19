@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [semgrep.dev](https://semgrep.dev) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Best SAST for modern teams. Rules-as-code (YAML), fast, highly customizable. Write org-specific rules that enforce your architecture decisions, not just CVE patterns. Runs in CI without a server.
 
@@ -59,7 +59,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [trivy.dev](https://trivy.dev) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md) |
 
 **Why:** Single tool for container images, filesystems, Git repos, IaC, and SBOMs. Replaces 3–4 specialized tools. Fast, accurate, and integrates everywhere.
 
@@ -97,7 +97,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [checkov.io](https://checkov.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Policy-as-code for Terraform/OpenTofu and Kubernetes manifests. Catches misconfigurations before `apply` — public buckets, overly permissive IAM, missing encryption, etc.
 
@@ -124,7 +124,7 @@ checkov -d ./terraform \
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [gitleaks.io](https://gitleaks.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md) |
 
 **Why:** Detects secrets (API keys, credentials, tokens) committed to Git. Runs as pre-commit hook AND in CI. Catching secrets post-push is already a breach — shift maximally left.
 
@@ -169,61 +169,63 @@ checkov -d ./terraform \
 
 ---
 
-### Binary Authorization
+### CodeQL
 
 | Field | Value |
 |-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [cloud.google.com/binary-authorization](https://cloud.google.com/binary-authorization) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready |
+| **Website** | [codeql.github.com](https://codeql.github.com) |
+| **Projects** | [PlugScout](../projects/plugscout.md) |
 
-**Why Evaluating:** Enforces that only signed container images from Artifact Registry can run on GKE. Closes the supply chain gap — even if an attacker pushes a malicious image, it won't deploy without a valid attestation.
+**Why:** GitHub's own semantic code scanning, free for public repositories, with results in the Security tab. It complements Semgrep: deeper data-flow analysis, run on a schedule rather than blocking every pull request.
 
-**Key Concepts:**
-- Attestors sign images after CI passes (scan + test gate)
-- Policy enforces attestations at deploy time
-- `dryrun` mode available — use before enforcing
-
-**Gotchas (so far):**
-- Increases deploy pipeline complexity — plan signing step in CI before enforcing policy
-- Breakglass procedure required for emergencies — document it before enabling enforcement
+**My Pattern:**
+```yaml
+# .github/workflows/security-codeql.yml (PlugScout)
+on:
+  schedule:
+    - cron: '30 2 * * 1'
+steps:
+  - uses: github/codeql-action/init@v4
+    with:
+      languages: javascript-typescript
+  - uses: github/codeql-action/autobuild@v4
+  - uses: github/codeql-action/analyze@v4
+```
 
 ---
 
-### Renovate
+### GitHub Dependency Review
 
 | Field | Value |
 |-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [docs.renovatebot.com](https://docs.renovatebot.com) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready |
+| **Website** | [actions/dependency-review-action](https://github.com/actions/dependency-review-action) |
+| **Projects** | [PlugScout](../projects/plugscout.md) |
 
-**Why Evaluating:** Automated dependency updates. More configurable than Dependabot, especially for monorepos. Auto-merge patch updates, require review for minor/major.
+**Why:** Stops a pull request that adds a vulnerable dependency before it merges, using the dependency graph GitHub already has. No server, no account.
 
-**My Config:**
-```json
-{
-  "extends": ["config:base"],
-  "automerge": true,
-  "automergeType": "pr",
-  "packageRules": [
-    {
-      "matchUpdateTypes": ["patch"],
-      "automerge": true
-    },
-    {
-      "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "reviewers": ["team:platform"]
-    }
-  ]
-}
+**My Pattern:**
+```yaml
+- uses: actions/dependency-review-action@v4
+  with:
+    fail-on-severity: high
+    fail-on-scopes: runtime
 ```
 
-**Alternatives Considered:**
+---
 
-| Tool | Notes |
-|------|-------|
-| Dependabot | Simpler but less configurable for monorepos |
+### Syft SBOM
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready |
+| **Website** | [anchore/sbom-action](https://github.com/anchore/sbom-action) |
+| **Projects** | [PlugScout](../projects/plugscout.md) |
+
+**Why:** Produces a software bill of materials for every build, which Trivy then scans, with results uploaded to the Security tab as SARIF. An open-source CLI that asks people to trust what it installs should be able to say what it is made of.
+
+**My Pattern:** `anchore/sbom-action@v0` writes the SBOM, two `aquasecurity/trivy-action` steps scan it, and `github/codeql-action/upload-sarif@v4` publishes the findings.

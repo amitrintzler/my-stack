@@ -4,6 +4,15 @@ This file records changes to the repository itself. Shnitzel mode's changelog is
 
 ## 2026-12-19
 
+Content refresh of the radar, the first since April. Added a PlugScout project page with the security workflows it runs in public; CodeQL, GitHub Dependency Review and Syft SBOM to Code Quality & Security; Codex CLI and Cursor to AI / LLM as Trial; and a new domain, Running a product on my own (Netlify, Cloudflare, Auth0, Jira), from how Game of Options is run. GitHub Actions now notes release automation and schedules. Entries link to the projects that use them. The platform project page is now multi-cloud (AWS and GCP primary, with Azure, OpenStack, OpenShift and Oracle Cloud) with the team at 10, and the front page says the same.
+
+Removed tools that are no longer part of the stack: LangGraph, LangSmith, Braintrust, Flux v2, Cloud Build, Terragrunt, Atlas, Binary Authorization and Renovate (all Trial since April), and GitHub Copilot and CodeRabbit. They are gone from the domains, the radar, the front page and the platform page, not moved to Hold.
+
+Filled in the stack from how I actually work: Claude Code patterns (cloud, Mac and Remote Control sessions, tmux over Remote-SSH, scheduled launchd runs, fan-out subagents with a critic), Codex CLI to Adopt, orchkit, and the agent frameworks I compared but did not adopt. Game of Options gains Netlify DB, its MCP server with its own OAuth, NotebookLM and Veo entries. A personal agent gateway page (Cloudflare Workers, Groq, Render) and a note on evaluating GitOps beyond Kubernetes were added.
+
+Removed leftovers: the empty `frontend-ui.md` scaffold, two auto-generated briefs from April in `docs/briefs/`, and a March design spec in `docs/superpowers/`. The HyperFrames samples stay.
+
+
 Removed the copy of Shnitzel mode under `modes/shnitzel-mode/`. Shnitzel is maintained only in [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode) now; the folder keeps a short README that points there, and the full copy stays in git history. The routing animation and actor step-through moved there too, to `docs/visuals/`.
 
 The Claude Code marketplace entry stays, without a version number, so existing `shnitzel-mode@my-stack` installs keep updating from the new repository. The Codex and Cursor marketplace files were removed, since they pointed at the deleted copy; those runtimes install from the new repository.
