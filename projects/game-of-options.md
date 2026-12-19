@@ -9,7 +9,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Type** | Consumer web product, multilingual (seven languages) |
+| **Type** | Consumer web product, multilingual (seven languages, including right-to-left Hebrew) |
 | **Team** | One person, plus coding agents |
 | **VCS** | GitHub, trunk-based, every change through a pull request |
 | **Agent workflow** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) on [pstack](../domains/ai-llm.md#pstack-poteto-mode) |
@@ -63,6 +63,8 @@ Read-only is deliberate. A check that can fix things can also break them at 3 a.
 | Layer | Tool | Role |
 |-------|------|------|
 | Hosting and functions | [Netlify](../domains/product-platform.md#netlify) | The site and its server functions |
+| Database | [Netlify DB](../domains/product-platform.md#netlify-db) | Postgres for the site (Neon before November 2026) |
+| Chat access | [MCP server with its own OAuth](../domains/product-platform.md#model-context-protocol-server-with-its-own-oauth) | The site's services inside ChatGPT, Claude and other MCP clients, with in-chat widgets |
 | Domain, DNS, media storage | [Cloudflare (DNS, R2)](../domains/product-platform.md#cloudflare-dns-r2) | Domain, DNS and story media |
 | Sign-in | [Auth0](../domains/product-platform.md#auth0) | Google login |
 | CI | [GitHub Actions](../domains/cicd-devops.md#github-actions) | Checks, end-to-end tests, scheduled jobs |

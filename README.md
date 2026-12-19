@@ -82,25 +82,25 @@ The tools I have used in production, the ones I am evaluating, and the ones I pu
 
 | Domain | 🟢 Adopt | 🟡 Trial | 🔴 Hold |
 |--------|----------|---------|--------|
-| **Agent workflow** | pstack (poteto-mode), Shnitzel mode | Karpathy Skills | |
-| **AI / LLM** | Claude Code | Codex CLI, Cursor | |
+| **Agent workflow** | pstack (poteto-mode), Shnitzel mode, orchkit | Karpathy Skills | |
+| **AI / LLM** | Claude Code, Codex CLI | Cursor | |
 | **CI/CD** | GitHub Actions, Google Cloud Deploy | | Jenkins |
 | **GCP Infra** | GKE Autopilot, Cloud Run, OpenTofu, Secret Manager | | Terraform, SA key files, VPC Connector |
 | **Code Quality & Security** | Semgrep, Trivy, Checkov, Gitleaks, CodeQL, Dependency Review, Syft SBOM | | SonarQube |
-| **Product platform** | Netlify, Cloudflare (DNS, R2), Auth0, Jira | | |
+| **Product platform** | Netlify, Netlify DB, MCP server with OAuth, Cloudflare (DNS, R2), Auth0, Jira, NotebookLM, Veo and Google Flow | | |
 | **Video / Media** | FFmpeg, PyAV, MoviePy, Manim CE, Motion Canvas, Three.js, fluent-ffmpeg, D3.js, Anime.js, PixiJS, Video.js | Plyr, Shaka, MediaPipe, Revideo, HyperFrames, Skia-Python, GStreamer, Vispy, Movis, Matplotlib Animation, Lottie, p5.js, Rive, Editly | Remotion, LibOpenShot, ProjectM, Pytoon |
 
 | Domain | File | Tools |
 |--------|------|-------|
-| AI / LLM and agent workflow | [domains/ai-llm.md](domains/ai-llm.md) | 6 |
+| AI / LLM and agent workflow | [domains/ai-llm.md](domains/ai-llm.md) | 7 |
 | CI/CD & DevOps | [domains/cicd-devops.md](domains/cicd-devops.md) | 2 |
 | GCP Infrastructure | [domains/gcp-infra.md](domains/gcp-infra.md) | 4 |
 | Code Quality & Security | [domains/code-quality-security.md](domains/code-quality-security.md) | 7 |
-| Running a product on my own | [domains/product-platform.md](domains/product-platform.md) | 4 |
+| Running a product on my own | [domains/product-platform.md](domains/product-platform.md) | 8 |
 | Video & Media | [domains/video-media.md](domains/video-media.md) | 29 |
 | Frontend & UI _(scaffolding)_ | [frontend-ui.md](frontend-ui.md) | 7 |
 
-Reference architectures: [Multi-cloud SaaS platform](projects/gcp-saas-platform.md) · [Game of Options](projects/game-of-options.md) · [PlugScout](projects/plugscout.md) · [Programmatic video tools](projects/programmatic-video-tools.md)
+Reference architectures: [Multi-cloud SaaS platform](projects/gcp-saas-platform.md) · [Game of Options](projects/game-of-options.md) · [PlugScout](projects/plugscout.md) · [Personal agent gateway](projects/personal-agent-gateway.md) · [Programmatic video tools](projects/programmatic-video-tools.md)
 
 🟢 **Adopt**: proven in my context, my default. 🟡 **Trial**: promising, being evaluated. 🔴 **Hold**: avoid for new work, for the reason given. To add a tool, use [TEMPLATE.md](TEMPLATE.md).
 

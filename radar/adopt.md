@@ -24,6 +24,12 @@
 | [Cloudflare (DNS, R2)](../domains/product-platform.md#cloudflare-dns-r2) | Product platform | Production-ready |
 | [Auth0](../domains/product-platform.md#auth0) | Product platform | Production-ready |
 | [Jira](../domains/product-platform.md#jira) | Product platform | Production-ready |
+| [Netlify DB](../domains/product-platform.md#netlify-db) | Product platform | Production-ready |
+| [MCP server with its own OAuth](../domains/product-platform.md#model-context-protocol-server-with-its-own-oauth) | Product platform | Production-ready |
+| [NotebookLM to YouTube](../domains/product-platform.md#notebooklm-to-youtube) | Product platform | Production-ready |
+| [Veo and Google Flow](../domains/product-platform.md#veo-and-google-flow) | Product platform | Production-ready |
+| [Codex CLI](../domains/ai-llm.md#codex-cli) | AI/LLM | Production-ready |
+| [orchkit](../domains/ai-llm.md#orchkit) | Agent workflow | Production-ready |
 | [FFmpeg](../domains/video-media.md#ffmpeg) | Video/Media | Production-ready |
 | [PyAV](../domains/video-media.md#pyav) | Video/Media | Production-ready |
 | [MoviePy](../domains/video-media.md#moviepy) | Video/Media | Production-ready |

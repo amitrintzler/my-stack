@@ -5,7 +5,6 @@
 | Tool | Domain | Status | Notes |
 |------|--------|--------|-------|
 | [Karpathy Skills](../domains/ai-llm.md#karpathy-skills) | AI/LLM | Exploring | Opinionated CLAUDE.md baseline (MIT) |
-| [Codex CLI](../domains/ai-llm.md#codex-cli) | AI/LLM | Exploring | Second agent runtime; Shnitzel installs into it |
 | [Cursor](../domains/ai-llm.md#cursor) | AI/LLM | Exploring | pstack's native home; Shnitzel live session not yet tested |
 | [Plyr](../domains/video-media.md#plyr) | Video/Media | Exploring | Lightweight HTML5 player |
 | [Shaka Player](../domains/video-media.md#shaka-player) | Video/Media | Exploring | HLS/DASH + DRM |

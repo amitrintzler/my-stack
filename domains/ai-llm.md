@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [claude.ai/code](https://claude.ai/code) |
-| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [Game of Options](../projects/game-of-options.md), [PlugScout](../projects/plugscout.md), [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
 **Why:** Best agentic coding tool available. Multi-file edits, MCP-aware, understands large codebases via context window. Highest ROI on complex tasks: spec-to-code, refactors, architecture scaffolding.
 
@@ -23,6 +23,10 @@
 - Feed OpenAPI / proto specs as input → generate service skeletons
 - Use with `CLAUDE.md` in repo root to inject project conventions
 - Combine with MCP servers for GitHub, GCP, and internal tools
+- Sessions everywhere: cloud sessions, local sessions on my Mac, and Remote Control between them, all through [Shnitzel mode](#shnitzel-mode)
+- Long-lived sessions in tmux on a remote VM over VS Code Remote-SSH, so work survives a closed laptop
+- Scheduled, non-interactive runs of the Claude Code CLI from macOS launchd, such as a daily brief written before I wake up
+- Fan-out subagents with a critic loop for visual work: workers build in parallel, a reviewer agent checks screenshots and sends work back
 
 **CLAUDE.md template (repo root):**
 ```markdown
@@ -51,12 +55,12 @@
 
 | Field | Value |
 |-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready |
 | **Website** | [github.com/openai/codex](https://github.com/openai/codex) |
 | **Projects** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
-**Why:** A second agent runtime next to Claude Code. Shnitzel installs into it as a plugin with the same admission rules, which is how I keep my workflow from depending on one vendor.
+**Why:** A second agent runtime next to Claude Code. Shnitzel installs into it as a plugin with the same admission rules, which is how I keep my workflow from depending on one vendor. It is also the fallback for any automated path where Claude stays interactive only.
 
 **My Pattern:**
 - Long-lived sessions in tmux on a remote VM, reached over VS Code Remote-SSH, side by side with Claude Code.
@@ -229,4 +233,28 @@ The skill reframes vague asks into verifiable loops. Instead of:
 **Gotchas:**
 - Token cost is measured only in Claude Code; the other runtimes do not hand usage to a hook.
 - Hard budgets stop before execution when the runtime cannot enforce them. It does not pretend to cap what it cannot see.
+
+---
+
+### orchkit
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟢 Adopt |
+| **Status** | Production-ready (v1.0.0, private) |
+| **Licence** | Private |
+
+**Why:** My local orchestration harness for Claude Code, built before Shnitzel: 16 agent personas, slash-command skills, and hooks, including a SubagentStop gate that checks a subagent's result before the parent accepts it.
+
+**My Pattern:**
+- Interactive connection graphs mark which practices are established and which are still unproven, so a new pattern does not get the same trust as an old one.
+
+---
+
+## Evaluated, not adopted
+
+| What | Compared | Where I landed |
+|------|----------|----------------|
+| Agent frameworks | CrewAI, OpenHands, n8n, Dify, Flowise, Langflow, Claude Code worktrees | Start with Claude Code's own primitives (subagents, hooks, skills, worktrees) before adding a framework |
+| Local agent runtime | Hermes (Nous Research) in a hardened Docker container | Explored locally in a hardened Docker setup |
 

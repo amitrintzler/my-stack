@@ -100,3 +100,10 @@ serialPipeline:
 | Spinnaker | Heavyweight, significant ops burden |
 | ArgoRollouts | Viable but requires ArgoCD coupling |
 | Manual kubectl | No auditability, no progressive delivery |
+
+---
+
+## Evaluating: GitOps beyond Kubernetes
+
+For managed backing services such as EMR, Kafka and Databricks, I am comparing Argo CD with Crossplane and AWS Controllers for Kubernetes (ACK), Terraform runners, and each service's own declarative tooling. For local testing of AWS-side changes I looked at Floci alongside LocalStack.
+
