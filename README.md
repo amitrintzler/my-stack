@@ -98,7 +98,6 @@ The tools I have used in production, the ones I am evaluating, and the ones I pu
 | Code Quality & Security | [domains/code-quality-security.md](domains/code-quality-security.md) | 7 |
 | Running a product on my own | [domains/product-platform.md](domains/product-platform.md) | 8 |
 | Video & Media | [domains/video-media.md](domains/video-media.md) | 29 |
-| Frontend & UI _(scaffolding)_ | [frontend-ui.md](frontend-ui.md) | 7 |
 
 Reference architectures: [Multi-cloud SaaS platform](projects/gcp-saas-platform.md) · [Game of Options](projects/game-of-options.md) · [PlugScout](projects/plugscout.md) · [Personal agent gateway](projects/personal-agent-gateway.md) · [Programmatic video tools](projects/programmatic-video-tools.md)
 

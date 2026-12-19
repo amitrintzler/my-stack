@@ -10,6 +10,8 @@ Removed tools that are no longer part of the stack: LangGraph, LangSmith, Braint
 
 Filled in the stack from how I actually work: Claude Code patterns (cloud, Mac and Remote Control sessions, tmux over Remote-SSH, scheduled launchd runs, fan-out subagents with a critic), Codex CLI to Adopt, orchkit, and the agent frameworks I compared but did not adopt. Game of Options gains Netlify DB, its MCP server with its own OAuth, NotebookLM and Veo entries. A personal agent gateway page (Cloudflare Workers, Groq, Render) and a note on evaluating GitOps beyond Kubernetes were added.
 
+Removed leftovers: the empty `frontend-ui.md` scaffold, two auto-generated briefs from April in `docs/briefs/`, and a March design spec in `docs/superpowers/`. The HyperFrames samples stay.
+
 
 Removed the copy of Shnitzel mode under `modes/shnitzel-mode/`. Shnitzel is maintained only in [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode) now; the folder keeps a short README that points there, and the full copy stays in git history. The routing animation and actor step-through moved there too, to `docs/visuals/`.
 

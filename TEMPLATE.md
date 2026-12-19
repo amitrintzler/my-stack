@@ -40,7 +40,7 @@
 
 ## Notes on format
 
-- Root-level files (`frontend-ui.md`) are legacy; canonical entries live under `domains/`.
+- Entries live under `domains/`.
 - After adding a tool, mirror its status into `radar/adopt.md`, `radar/trial.md`, or `radar/hold.md`.
 - Update the domain tool count in `README.md` if you're adding/removing entries.
 - Date the README (`*Last updated: YYYY-MM*`) when the radar materially changes.
