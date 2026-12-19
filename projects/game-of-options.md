@@ -62,11 +62,11 @@ Read-only is deliberate. A check that can fix things can also break them at 3 a.
 
 | Layer | Tool | Role |
 |-------|------|------|
-| Hosting and functions | Netlify | The site and its server functions |
-| Domain, DNS, media storage | Cloudflare (DNS, R2) | Domain, DNS and story media |
-| Sign-in | Auth0 | Google login |
+| Hosting and functions | [Netlify](../domains/product-platform.md#netlify) | The site and its server functions |
+| Domain, DNS, media storage | [Cloudflare (DNS, R2)](../domains/product-platform.md#cloudflare-dns-r2) | Domain, DNS and story media |
+| Sign-in | [Auth0](../domains/product-platform.md#auth0) | Google login |
 | CI | [GitHub Actions](../domains/cicd-devops.md#github-actions) | Checks, end-to-end tests, scheduled jobs |
-| Backlog | Jira | One queue that both I and the agents read |
+| Backlog | [Jira](../domains/product-platform.md#jira) | One queue that both I and the agents read |
 | Agent workflow | [Shnitzel mode](../domains/ai-llm.md#shnitzel-mode) | Effort follows risk; tokens are measured per feature |
 
 ---

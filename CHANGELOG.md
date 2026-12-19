@@ -4,6 +4,9 @@ This file records changes to the repository itself. Shnitzel mode's changelog is
 
 ## 2026-12-19
 
+Content refresh of the radar, the first since April. Added a PlugScout project page with the security workflows it runs in public; CodeQL, GitHub Dependency Review and Syft SBOM to Code Quality & Security; Codex CLI and Cursor to AI / LLM as Trial; and a new domain, Running a product on my own (Netlify, Cloudflare, Auth0, Jira), from how Game of Options is run. GitHub Actions now notes release automation and schedules. Entries link to the projects that use them.
+
+
 Removed the copy of Shnitzel mode under `modes/shnitzel-mode/`. Shnitzel is maintained only in [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode) now; the folder keeps a short README that points there, and the full copy stays in git history. The routing animation and actor step-through moved there too, to `docs/visuals/`.
 
 The Claude Code marketplace entry stays, without a version number, so existing `shnitzel-mode@my-stack` installs keep updating from the new repository. The Codex and Cursor marketplace files were removed, since they pointed at the deleted copy; those runtimes install from the new repository.

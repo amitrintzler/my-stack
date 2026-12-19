@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [github.com/features/actions](https://github.com/features/actions) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md), [Game of Options](../projects/game-of-options.md), [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
 **Why:** Best ecosystem for AI agent integration (Claude Code, Copilot Autofix, CodeRabbit). Widest marketplace. Use for all PR-time workflows — lint, test, scan, review.
 
@@ -35,6 +35,8 @@ jobs:
         with:
           scan-type: fs
 ```
+
+Beyond PR checks, I use Actions for release automation and schedules: in [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) every merge that changes what an install gets is released automatically, with the version set from Conventional Commit subjects and the tag, changelog section and GitHub Release created by the workflow. [PlugScout](../projects/plugscout.md) runs daily catalog syncs and security re-checks on a cron.
 
 **Gotchas:**
 - Use `GITHUB_TOKEN` with least privilege — scope per job, not per workflow

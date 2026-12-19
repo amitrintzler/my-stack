@@ -19,6 +19,13 @@
 | [Trivy](../domains/code-quality-security.md#trivy) | Security | Production-ready |
 | [Checkov](../domains/code-quality-security.md#checkov) | Security | Production-ready |
 | [Gitleaks](../domains/code-quality-security.md#gitleaks) | Security | Production-ready |
+| [CodeQL](../domains/code-quality-security.md#codeql) | Security | Production-ready |
+| [GitHub Dependency Review](../domains/code-quality-security.md#github-dependency-review) | Security | Production-ready |
+| [Syft SBOM](../domains/code-quality-security.md#syft-sbom) | Security | Production-ready |
+| [Netlify](../domains/product-platform.md#netlify) | Product platform | Production-ready |
+| [Cloudflare (DNS, R2)](../domains/product-platform.md#cloudflare-dns-r2) | Product platform | Production-ready |
+| [Auth0](../domains/product-platform.md#auth0) | Product platform | Production-ready |
+| [Jira](../domains/product-platform.md#jira) | Product platform | Production-ready |
 | [FFmpeg](../domains/video-media.md#ffmpeg) | Video/Media | Production-ready |
 | [PyAV](../domains/video-media.md#pyav) | Video/Media | Production-ready |
 | [MoviePy](../domains/video-media.md#moviepy) | Video/Media | Production-ready |

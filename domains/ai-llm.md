@@ -48,6 +48,42 @@
 
 ---
 
+### Codex CLI
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟡 Trial |
+| **Status** | Exploring |
+| **Website** | [github.com/openai/codex](https://github.com/openai/codex) |
+| **Projects** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
+
+**Why:** A second agent runtime next to Claude Code. Shnitzel installs into it as a plugin with the same admission rules, which is how I keep my workflow from depending on one vendor.
+
+**My Pattern:**
+- Long-lived sessions in tmux on a remote VM, reached over VS Code Remote-SSH, side by side with Claude Code.
+- `codex plugin marketplace add amitrintzler/shnitzel-mode` for the skills; `./install.sh --apply codex` from a checkout adds the admission block to `AGENTS.md` and the locked engine.
+
+**Gotchas:**
+- Codex does not hand token usage to a hook, so Shnitzel's per-feature cost ledger covers Claude Code only.
+
+---
+
+### Cursor
+
+| Field | Value |
+|-------|-------|
+| **Radar** | 🟡 Trial |
+| **Status** | Exploring |
+| **Website** | [cursor.com](https://cursor.com) |
+| **Projects** | [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
+
+**Why:** pstack itself is published as a Cursor plugin, so Cursor is its native home. Shnitzel links in next to it as a local Cursor plugin with an always-applied admission rule.
+
+**Gotchas:**
+- The Shnitzel integration is built and validated, but a live Cursor session has not been tested yet.
+
+---
+
 ### GitHub Copilot
 
 | Field | Value |
