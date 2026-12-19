@@ -34,7 +34,7 @@ claude plugin marketplace add amitrintzler/shnitzel-mode
 claude plugin install shnitzel-mode@shnitzel-mode
 ```
 
-The `shnitzel-mode@my-stack` entry in this repository's marketplace installs from the same place. `modes/shnitzel-mode` here is the 1.18.0 copy and is no longer updated.
+If you installed it earlier as `shnitzel-mode@my-stack`, that keeps working: this repository's marketplace entry installs from the same place.
 
 Then run `setup-shnitzel-mode` in your runtime. Codex, Gemini CLI, Cursor, Cowork and local models are covered in the [mode README](https://github.com/amitrintzler/shnitzel-mode#readme) and the [runtime adapters](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/runtimes.md). On a Mac, the [Mac guide](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/mac-setup.md) takes you from install to your first cost report.
 
@@ -42,7 +42,7 @@ Then run `setup-shnitzel-mode` in your runtime. Codex, Gemini CLI, Cursor, Cowor
 
 - [Architecture](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/architecture.md): how it layers on pstack, what loads when, the engine lock.
 - [What is verified, and what is not](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/acceptance.md): contract tests do not prove that a model follows a skill, so behavioural runs and token comparisons are recorded separately, failures included.
-- [Animated workflow](docs/shnitzel/shnitzel-animation.html) and [actor step-through](docs/shnitzel/shnitzel-actors.html): both simulate routing; neither monitors live agents.
+- [Animated workflow](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/visuals/shnitzel-animation.html) and [actor step-through](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/docs/visuals/shnitzel-actors.html): both simulate routing; neither monitors live agents.
 - [Changelog](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/CHANGELOG.md) for the current version and the pinned engine.
 
 ### Credit
@@ -107,15 +107,16 @@ Reference architectures: [GCP SaaS platform](projects/gcp-saas-platform.md) · [
 ## Repository map
 
 ```
-modes/shnitzel-mode/   the 1.18.0 copy of the agent mode (current: amitrintzler/shnitzel-mode)
-docs/agent-modes.md    what a mode is and how to add one
-article/               the write-up, with figures and social cards
 domains/  radar/       the tech radar: one entry per tool, with the reasons
 projects/              reference architectures the radar comes from
-scripts/check-all.sh   validates every mode; CI runs it on every push
+article/               the write-up of building Shnitzel's first version, with figures and social cards
+.claude-plugin/        a marketplace entry that installs Shnitzel from its own repository
+scripts/check-all.sh   repository checks; CI runs it on every push
 ```
 
-Contributions are welcome, especially new domain cards and fixes to runtime adapters. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Shnitzel's code, docs and releases are in [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode).
+
+Contributions are welcome, especially new radar entries. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contact
 

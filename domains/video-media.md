@@ -202,7 +202,7 @@ White-label / embedded            → REQUIRES paid licence
 ## Programmatic Video Generation
 
 > Free, licence-safe libraries for generating video programmatically — no commercial licence fees.
-> Full comparison: [programmatic-video-tools](projects/programmatic-video-tools.md)
+> Full comparison: [programmatic-video-tools](../projects/programmatic-video-tools.md)
 
 ---
 
