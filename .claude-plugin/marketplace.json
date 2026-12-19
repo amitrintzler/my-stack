@@ -3,7 +3,7 @@
   "owner": {
     "name": "Amit Rintzler"
   },
-  "description": "A collection of agent modes. Each mode is a self-contained set of instructions, playbooks and read-only collectors that layers on top of whatever agent runtime you already use.",
+  "description": "Installs Shnitzel mode from its own repository, amitrintzler/shnitzel-mode. Kept so that earlier shnitzel-mode@my-stack installs keep updating.",
   "plugins": [
     {
       "name": "shnitzel-mode",
@@ -13,7 +13,6 @@
         "path": "plugins/shnitzel-mode"
       },
       "description": "Effort-aware admission, current pinned pstack, runtime-specific roles, read-only watch and explicit hard-budget capability checks.",
-      "version": "1.19.0",
       "author": {
         "name": "Amit Rintzler"
       },

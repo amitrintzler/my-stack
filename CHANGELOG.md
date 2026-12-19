@@ -1,6 +1,24 @@
 # Changelog
 
-Per-mode changelogs live in each mode's folder. This file records changes to the repository itself.
+This file records changes to the repository itself. Shnitzel mode's changelog is in [its own repository](https://github.com/amitrintzler/shnitzel-mode/blob/HEAD/CHANGELOG.md).
+
+## 2026-12-19
+
+Removed the copy of Shnitzel mode under `modes/shnitzel-mode/`. Shnitzel is maintained only in [amitrintzler/shnitzel-mode](https://github.com/amitrintzler/shnitzel-mode) now; the folder keeps a short README that points there, and the full copy stays in git history. The routing animation and actor step-through moved there too, to `docs/visuals/`.
+
+The Claude Code marketplace entry stays, without a version number, so existing `shnitzel-mode@my-stack` installs keep updating from the new repository. The Codex and Cursor marketplace files were removed, since they pointed at the deleted copy; those runtimes install from the new repository.
+
+`scripts/check-all.sh` now runs repository checks (JSON, shell syntax, relative links, home paths) instead of per-mode checks, and CI runs it plus strict validation of the marketplace. `CONTRIBUTING.md` and `docs/agent-modes.md` point Shnitzel contributions and installs to the new repository.
+
+## 2026-12-05
+
+Rewrote the root README as the front page of the repository: Shnitzel mode first, with what it does, a two-line install and clear credit to Lauren Tan's pstack and the pstack-claude port, then the working principles behind it, the other projects, and the tech radar. Version numbers moved out of the root README into the mode changelog, so a release no longer needs to edit it.
+
+Added an Agent workflow section to the radar with pstack (poteto-mode) and Shnitzel mode, and a Game of Options page under `projects/` describing how a one-person product is run with coding agents.
+
+Corrected the attribution line in the article and the social post: they said no pstack content was copied, which stopped being true when Shnitzel began building a derived engine. They now match NOTICE.
+
+Fixed the mode guide: install from `amitrintzler/my-stack` rather than a placeholder path, and no stale version number.
 
 ## 2026-08-26
 
