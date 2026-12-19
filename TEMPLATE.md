@@ -13,7 +13,7 @@
 | **Score** | _optional, e.g. 90 / 100_ |
 | **Licence** | e.g. MIT, BSD-3, Apache 2.0, LGPL _(flag commercial gotchas)_ |
 | **Website** | [link](https://...) |
-| **Projects** | e.g. [GCP SaaS Platform](../projects/gcp-saas-platform.md) _— optional_ |
+| **Projects** | e.g. [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) _— optional_ |
 
 **Why:** One paragraph. What problem does this solve, why it beats alternatives in your context.
 

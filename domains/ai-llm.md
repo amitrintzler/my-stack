@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [claude.ai/code](https://claude.ai/code) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Best agentic coding tool available. Multi-file edits, MCP-aware, understands large codebases via context window. Highest ROI on complex tasks: spec-to-code, refactors, architecture scaffolding.
 
@@ -91,7 +91,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [github.com/features/copilot](https://github.com/features/copilot) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Best inline autocomplete. Complements Claude Code — Copilot for keystroke-level suggestions, Claude Code for task-level agentic work. Copilot Autofix for security fixes in PRs.
 
@@ -113,7 +113,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [coderabbit.ai](https://coderabbit.ai) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Best AI PR reviewer available. Does semantic diffs, not just line-by-line comments. Understands PR intent. Surfaces architectural issues, not just nits. Integrates with GitHub natively.
 
@@ -144,7 +144,7 @@ reviews:
 | **Radar** | 🟡 Trial |
 | **Status** | Exploring |
 | **Website** | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why Evaluating:** Best framework for stateful multi-agent orchestration. Graph-based state machine model gives fine control over agent loops. Better than LangChain for production — less magic, more explicit.
 
@@ -211,7 +211,7 @@ reviews:
 | **Status** | Exploring |
 | **Licence** | MIT |
 | **Website** | [github.com/forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why Evaluating:** Small, opinionated `CLAUDE.md` that codifies Andrej Karpathy's observations about common LLM coding failure modes into four rules — **Think Before Coding**, **Simplicity First**, **Surgical Changes**, **Goal-Driven Execution**. Installable as a Claude Code plugin or dropped straight into a repo. Low-cost way to reduce over-engineering and unrequested refactors in agentic edits. Pairs cleanly with our existing [Claude Code](#claude-code) + [CodeRabbit](#coderabbit) loop.
 

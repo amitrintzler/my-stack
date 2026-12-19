@@ -2,7 +2,7 @@
 
 **How I run platform engineering with coding agents: the agent mode I use every day, the tools I trust, and the ones I dropped.**
 
-I'm Amit Rintzler, a platform engineering manager. My day job is a multi-tenant SaaS platform on GCP (Kubernetes, Kafka, Databricks, GitHub Actions, trunk-based development), with a global team of 10 engineers. After hours I build with agents: open-source tools and a production site I run on my own. This repository is where the methods from both end up, in a form you can install or copy.
+I'm Amit Rintzler, a platform engineering manager. My day job is multi-tenant SaaS platforms across clouds, mostly AWS and GCP this year, alongside Azure, OpenStack, OpenShift and Oracle Cloud (Kubernetes, Kafka, Databricks, GitHub Actions, trunk-based development), with a global team of 10 engineers. After hours I build with agents: open-source tools and a production site I run on my own. This repository is where the methods from both end up, in a form you can install or copy.
 
 [![check](https://github.com/amitrintzler/my-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/amitrintzler/my-stack/actions/workflows/ci.yml)
 ![MIT](https://img.shields.io/badge/licence-MIT-blue)
@@ -100,7 +100,7 @@ The tools I have used in production, the ones I am evaluating, and the ones I pu
 | Video & Media | [domains/video-media.md](domains/video-media.md) | 29 |
 | Frontend & UI _(scaffolding)_ | [frontend-ui.md](frontend-ui.md) | 7 |
 
-Reference architectures: [GCP SaaS platform](projects/gcp-saas-platform.md) · [Game of Options](projects/game-of-options.md) · [PlugScout](projects/plugscout.md) · [Programmatic video tools](projects/programmatic-video-tools.md)
+Reference architectures: [Multi-cloud SaaS platform](projects/gcp-saas-platform.md) · [Game of Options](projects/game-of-options.md) · [PlugScout](projects/plugscout.md) · [Programmatic video tools](projects/programmatic-video-tools.md)
 
 🟢 **Adopt**: proven in my context, my default. 🟡 **Trial**: promising, being evaluated. 🔴 **Hold**: avoid for new work, for the reason given. To add a tool, use [TEMPLATE.md](TEMPLATE.md).
 

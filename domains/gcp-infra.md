@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** No node management overhead. Workload Identity built-in. GKE-managed security baseline. Right-sized billing per pod. Default choice for all stateless workloads.
 
@@ -50,7 +50,7 @@ metadata:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [cloud.google.com/run](https://cloud.google.com/run) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** True scale-to-zero, sub-minute cold start, no cluster to manage. Best for stateless services, event-driven workloads, and internal APIs. Billing only for actual request time.
 
@@ -92,7 +92,7 @@ spec:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [opentofu.org](https://opentofu.org) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** OSS drop-in replacement for Terraform (post-BSL license change). 1:1 compatible. Backed by Linux Foundation. Avoids HashiCorp license risk for commercial products.
 
@@ -121,7 +121,7 @@ spec:
 | **Radar** | 🟡 Trial |
 | **Status** | Exploring |
 | **Website** | [terragrunt.gruntwork.io](https://terragrunt.gruntwork.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why Evaluating:** DRY wrapper for OpenTofu. Eliminates repeated backend config and provider blocks across environments. Essential for multi-env setups (dev/staging/prod).
 
@@ -143,7 +143,7 @@ spec:
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [cloud.google.com/secret-manager](https://cloud.google.com/secret-manager) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** GCP-native secrets store. Integrated with Workload Identity — no credential files. Automatic versioning, rotation support, and audit logging.
 
@@ -171,7 +171,7 @@ volumes:
 | **Radar** | 🟡 Trial |
 | **Status** | Exploring |
 | **Website** | [atlasgo.io](https://atlasgo.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why Evaluating:** Schema-as-code for database migrations. Declarative (define desired state, Atlas generates migration). Supports PostgreSQL, MySQL, and more. CI integration for migration linting.
 

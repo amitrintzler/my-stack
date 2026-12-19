@@ -1,7 +1,8 @@
-# 🏗️ GCP SaaS Platform
+# 🏗️ Multi-cloud SaaS Platform
 
-> Greenfield multi-tenant SaaS platform on Google Cloud Platform.  
-> Large team (~20+ devs), GitHub-based, trunk-based development.
+> Multi-tenant SaaS platform engineering across clouds: mostly AWS and GCP this year, alongside Azure, OpenStack, OpenShift and Oracle Cloud.
+> A global team of 10 engineers, GitHub-based, trunk-based development.
+> The architecture below is the GCP reference path; the same principles (no static credentials, policy as code, progressive delivery) carry across the other clouds.
 
 ---
 
@@ -9,16 +10,16 @@
 
 | Field | Value |
 |-------|-------|
-| **Type** | Greenfield SaaS |
-| **Cloud** | GCP |
-| **Team Size** | 20+ engineers |
+| **Type** | Multi-tenant SaaS |
+| **Clouds** | AWS and GCP (primary), Azure, OpenStack, OpenShift, Oracle Cloud |
+| **Team** | Global team of 10 engineers |
 | **VCS** | GitHub |
 | **Branching** | Trunk-based development |
-| **Status** | Active / In development |
+| **Status** | Active |
 
 ---
 
-## Architecture Summary
+## Architecture Summary (GCP reference path)
 
 ```
 GitHub (source of truth)
@@ -121,4 +122,4 @@ GitHub (source of truth)
 
 ---
 
-*Last updated: 2026-03*
+*Last updated: 2026-12*

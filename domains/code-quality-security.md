@@ -15,7 +15,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [semgrep.dev](https://semgrep.dev) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Best SAST for modern teams. Rules-as-code (YAML), fast, highly customizable. Write org-specific rules that enforce your architecture decisions, not just CVE patterns. Runs in CI without a server.
 
@@ -59,7 +59,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [trivy.dev](https://trivy.dev) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md) |
 
 **Why:** Single tool for container images, filesystems, Git repos, IaC, and SBOMs. Replaces 3–4 specialized tools. Fast, accurate, and integrates everywhere.
 
@@ -97,7 +97,7 @@
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [checkov.io](https://checkov.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why:** Policy-as-code for Terraform/OpenTofu and Kubernetes manifests. Catches misconfigurations before `apply` — public buckets, overly permissive IAM, missing encryption, etc.
 
@@ -124,7 +124,7 @@ checkov -d ./terraform \
 | **Radar** | 🟢 Adopt |
 | **Status** | Production-ready |
 | **Website** | [gitleaks.io](https://gitleaks.io) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md) |
 
 **Why:** Detects secrets (API keys, credentials, tokens) committed to Git. Runs as pre-commit hook AND in CI. Catching secrets post-push is already a breach — shift maximally left.
 
@@ -176,7 +176,7 @@ checkov -d ./terraform \
 | **Radar** | 🟡 Trial |
 | **Status** | Exploring |
 | **Website** | [cloud.google.com/binary-authorization](https://cloud.google.com/binary-authorization) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why Evaluating:** Enforces that only signed container images from Artifact Registry can run on GKE. Closes the supply chain gap — even if an attacker pushes a malicious image, it won't deploy without a valid attestation.
 
@@ -198,7 +198,7 @@ checkov -d ./terraform \
 | **Radar** | 🟡 Trial |
 | **Status** | Exploring |
 | **Website** | [docs.renovatebot.com](https://docs.renovatebot.com) |
-| **Projects** | [GCP SaaS Platform](../projects/gcp-saas-platform.md) |
+| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
 
 **Why Evaluating:** Automated dependency updates. More configurable than Dependabot, especially for monorepos. Auto-merge patch updates, require review for minor/major.
 
