@@ -4,18 +4,9 @@
 
 | Tool | Domain | Status | Notes |
 |------|--------|--------|-------|
-| [LangGraph](../domains/ai-llm.md#langgraph) | AI/LLM | Exploring | Multi-agent orchestration |
-| [LangSmith](../domains/ai-llm.md#langsmith) | AI/LLM | Exploring | LLM observability |
-| [Braintrust](../domains/ai-llm.md#braintrust) | AI/LLM | Exploring | Alt to LangSmith, better data residency |
 | [Karpathy Skills](../domains/ai-llm.md#karpathy-skills) | AI/LLM | Exploring | Opinionated CLAUDE.md baseline (MIT) |
 | [Codex CLI](../domains/ai-llm.md#codex-cli) | AI/LLM | Exploring | Second agent runtime; Shnitzel installs into it |
 | [Cursor](../domains/ai-llm.md#cursor) | AI/LLM | Exploring | pstack's native home; Shnitzel live session not yet tested |
-| [Flux v2](../domains/cicd-devops.md#flux-v2) | CI/CD | Exploring | GitOps for GKE |
-| [Cloud Build](../domains/cicd-devops.md#cloud-build) | CI/CD | Exploring | GCP-native builds alongside GHA |
-| [Terragrunt](../domains/gcp-infra.md#terragrunt) | GCP Infra | Exploring | DRY wrapper for OpenTofu |
-| [Atlas](../domains/gcp-infra.md#atlas) | GCP Infra | Exploring | DB schema-as-code |
-| [Binary Authorization](../domains/code-quality-security.md#binary-authorization) | Security | Exploring | Supply chain enforcement |
-| [Renovate](../domains/code-quality-security.md#renovate) | Security | Exploring | Dependency auto-updates |
 | [Plyr](../domains/video-media.md#plyr) | Video/Media | Exploring | Lightweight HTML5 player |
 | [Shaka Player](../domains/video-media.md#shaka-player) | Video/Media | Exploring | HLS/DASH + DRM |
 | [MediaPipe](../domains/video-media.md#mediapipe) | Video/Media | Exploring | On-device ML video ops |

@@ -7,8 +7,6 @@
 | [pstack (poteto-mode)](../domains/ai-llm.md#pstack-poteto-mode) | Agent workflow | Production-ready |
 | [Shnitzel mode](../domains/ai-llm.md#shnitzel-mode) | Agent workflow | Production-ready |
 | [Claude Code](../domains/ai-llm.md#claude-code) | AI/LLM | Production-ready |
-| [GitHub Copilot](../domains/ai-llm.md#github-copilot) | AI/LLM | Production-ready |
-| [CodeRabbit](../domains/ai-llm.md#coderabbit) | AI/LLM | Production-ready |
 | [GitHub Actions](../domains/cicd-devops.md#github-actions) | CI/CD | Production-ready |
 | [Google Cloud Deploy](../domains/cicd-devops.md#google-cloud-deploy) | CI/CD | Production-ready |
 | [GKE Autopilot](../domains/gcp-infra.md#gke-autopilot) | GCP Infra | Production-ready |

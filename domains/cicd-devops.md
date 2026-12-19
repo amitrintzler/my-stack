@@ -17,7 +17,7 @@
 | **Website** | [github.com/features/actions](https://github.com/features/actions) |
 | **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md), [PlugScout](../projects/plugscout.md), [Game of Options](../projects/game-of-options.md), [Shnitzel mode](https://github.com/amitrintzler/shnitzel-mode) |
 
-**Why:** Best ecosystem for AI agent integration (Claude Code, Copilot Autofix, CodeRabbit). Widest marketplace. Use for all PR-time workflows — lint, test, scan, review.
+**Why:** Best ecosystem for AI agent integration (Claude Code, Codex). Widest marketplace. Use for all PR-time workflows — lint, test, scan, review.
 
 **My Pattern:**
 ```yaml
@@ -100,51 +100,3 @@ serialPipeline:
 | Spinnaker | Heavyweight, significant ops burden |
 | ArgoRollouts | Viable but requires ArgoCD coupling |
 | Manual kubectl | No auditability, no progressive delivery |
-
----
-
-### Flux v2
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [fluxcd.io](https://fluxcd.io) |
-| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
-
-**Why Evaluating:** Lightweight GitOps for GKE. Pull-based model fits security posture better than push. Smaller footprint than ArgoCD. Native Kustomize support.
-
-**Key Concepts:**
-- `GitRepository` → source of truth
-- `Kustomization` → what gets reconciled and where
-- `HelmRelease` → for Helm-managed components
-- Flux controllers run in-cluster — no external access needed
-
-**Gotchas (so far):**
-- Multi-tenancy model (path-based isolation) requires careful RBAC planning
-- Notifications to Slack/PagerDuty need the notification controller configured separately
-
-**Alternatives Considered:**
-
-| Tool | Why I didn't choose it (yet) |
-|------|----------------------|
-| ArgoCD | Heavier, but better UI — still on the table for multi-cluster |
-
----
-
-### Cloud Build
-
-| Field | Value |
-|-------|-------|
-| **Radar** | 🟡 Trial |
-| **Status** | Exploring |
-| **Website** | [cloud.google.com/build](https://cloud.google.com/build) |
-| **Projects** | [Multi-cloud SaaS Platform](../projects/gcp-saas-platform.md) |
-
-**Why:** Used for GCP-native build steps — container image builds, pushing to Artifact Registry, triggering Cloud Deploy. Runs inside GCP VPC with no outbound credential exposure.
-
-**My Pattern:** Triggered by GitHub Actions via `gcloud builds submit`, not as a standalone pipeline. Handles the GCP-side build steps that benefit from VPC-native access.
-
-**Gotchas:**
-- Substitution variables have a verbose syntax (`$_VAR`) — easy to mix up with shell vars
-- Default service account has broad permissions — scope it down per trigger
